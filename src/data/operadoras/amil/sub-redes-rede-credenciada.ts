@@ -110,7 +110,7 @@ export const SUB_REDES_AMIL: Record<SubRedeSlug, SubRedeAmil> = {
     nomeCurto: "D'Or",
     posicionamento: 'premium-hospitalar',
     tagline:
-      "Rede própria UnitedHealth — hospitais de referência reconhecidos por excelência clínica e tecnologia de ponta.",
+      "Hospitais da Rede D'Or São Luiz credenciados nos planos Amil de linha superior.",
     produtosAmilRelacionados: [
       'Amil One S6500 Black',
       'Amil Black',
@@ -131,7 +131,7 @@ export const SUB_REDES_AMIL: Record<SubRedeSlug, SubRedeAmil> = {
       'NIITEROI D OR',
     ] as const,
     origem:
-      "A Rede D'Or São Luiz é o maior grupo hospitalar privado do Brasil, adquirido pela UnitedHealth em 2024 e integrado à carteira Amil em 2025. Reúne hospitais como Copa D'Or, Barra D'Or, Quinta D'Or e Hospital São Luiz — referências em alta complexidade no Rio de Janeiro e em São Paulo. Para o decisor PJ, contratar planos com acesso à rede D'Or significa garantir aos colaboradores atendimento em estabelecimentos com infraestrutura de UTI, centros oncológicos e maternidades de Tier 1, com tempo médio de espera reduzido em comparação a redes amplas. A inclusão da rede D'Or é o principal diferenciador dos planos Amil Black e Amil One — produtos top da operadora.",
+      "A Rede D'Or São Luiz é um grupo hospitalar privado independente da Amil, com hospitais como Copa D'Or, Barra D'Or, Quinta D'Or e Hospital São Luiz, referências em alta complexidade no Rio de Janeiro e em São Paulo. Nos planos Amil, o acesso a esses hospitais depende do produto contratado e costuma estar nas linhas superiores, como Amil Black e Amil One. Para o decisor PJ, a pergunta prática é: quais hospitais D'Or da sua cidade atendem o plano cotado. Confirme sempre na rede credenciada oficial da Amil antes de contratar.",
     publicoAlvo:
       'Empresas com colaboradores executivos, headcount qualificado e demanda por experiência hospitalar premium em RJ/SP/BSB.',
   },

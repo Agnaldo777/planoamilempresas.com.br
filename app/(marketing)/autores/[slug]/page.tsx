@@ -17,7 +17,9 @@ interface PageParams {
 }
 
 export function generateStaticParams(): PageParams[] {
-  return Object.keys(authors).map((id) => ({ slug: id }));
+  return Object.values(authors)
+    .filter((a) => !a.placeholder)
+    .map((a) => ({ slug: a.id }));
 }
 
 export async function generateMetadata({
@@ -48,6 +50,9 @@ export default async function AutorPage({
   }
   const id = slug as AuthorId;
   const author = authors[id];
+  if (author.placeholder) {
+    notFound();
+  }
 
   const profileSchema = {
     '@context': 'https://schema.org',

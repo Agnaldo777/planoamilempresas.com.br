@@ -25,7 +25,11 @@ export const CORRETOR_SUSEP = '201054484' as const;
 export const AMIL_RAZAO_SOCIAL =
   'Amil Assistência Médica Internacional S.A.' as const;
 
-/** Canal oficial da operadora — usado também em `Organization.sameAs`. */
+/**
+ * Canal oficial da operadora — citado no disclaimer.
+ * NÃO usar em `Organization.sameAs`: sameAs declara que a entidade É a mesma
+ * (diria ao Google que a corretora é a Amil). Corrigido em 15/12/2026.
+ */
 export const AMIL_SITE_OFICIAL = 'https://www.amil.com.br' as const;
 
 /**
@@ -46,9 +50,9 @@ export const DISCLAIMER_AMIL_REDE_CURTO: string =
 
 /**
  * Props canônicas para `<OrganizationJsonLd />` (ADR-006 Mitigação 2).
- * Garante `sameAs` apontando para o canal oficial Amil em todas as páginas.
+ * Sem `sameAs` para a Amil: a corretora é entidade distinta da operadora.
+ * A relação com a Amil fica no disclaimer visível (Mitigação 1).
  */
 export const ORGANIZATION_JSONLD_DEFAULTS = {
   name: 'BeneficioRH (corretor)',
-  sameAs: [AMIL_SITE_OFICIAL],
 } as const;

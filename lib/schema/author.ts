@@ -5,7 +5,7 @@
  * reviewedBy, prontos para inclusão no @graph principal.
  */
 
-import { authors, type Author, type AuthorId } from '@/data/authors';
+import { authors, getPublishableAuthor, type Author, type AuthorId } from '@/data/authors';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://seusite.com.br';
 
@@ -78,7 +78,7 @@ export interface ArticleSchemaInput {
  */
 export function buildArticleNode(input: ArticleSchemaInput): Record<string, unknown> {
   const author = authors[input.authorId];
-  const reviewer = input.reviewedById ? authors[input.reviewedById] : undefined;
+  const reviewer = getPublishableAuthor(input.reviewedById);
   const publisher = authors.beneficiorh;
 
   const node: Record<string, unknown> = {

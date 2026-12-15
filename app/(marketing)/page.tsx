@@ -13,7 +13,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getEstatisticasRede } from '@/lib/operadoras/amil/rede-credenciada-loader';
-import { AMIL_SITE_OFICIAL } from '@/content/disclaimers/amil-rede';
 
 export const revalidate = 2592000;
 
@@ -21,7 +20,8 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://planoamilempresas.com.br';
 
 export const metadata: Metadata = {
-  title: 'Plano de Saúde Amil Empresarial 2026 | Cotação PJ — BeneficioRH',
+  // absolute: evita o template do layout repetir "BeneficioRH" (title tinha 77 caracteres).
+  title: { absolute: 'Plano de Saúde Amil Empresarial 2026 | Cotação PJ BeneficioRH' },
   description:
     'Plano Amil Empresarial para CNPJ: linhas S380, S450, S750, One e Black, rede credenciada em todo o Brasil e cotação online. Corretora autorizada SUSEP 201054484.',
   alternates: { canonical: '/' },
@@ -57,7 +57,6 @@ export default function HomePage() {
         url: SITE_URL,
         identifier: 'SUSEP 201054484',
         taxID: '14.764.085/0001-99',
-        sameAs: [AMIL_SITE_OFICIAL],
       },
     ],
   };
