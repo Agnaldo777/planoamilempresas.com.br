@@ -100,10 +100,7 @@ export function buildOrganization(): OrganizationSchema {
       name: 'BeneficioRH Hub',
       url: HUB_URL,
     },
-    sameAs: [
-      HUB_URL,
-      'https://www.bradescosaudeempresas.com.br',
-    ],
+    sameAs: [HUB_URL],
     contactPoint: [
       {
         '@type': 'ContactPoint',

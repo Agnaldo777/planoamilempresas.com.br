@@ -45,6 +45,11 @@ export interface Author {
   knowsAbout: string[];
   /** Perfis externos (Schema.org sameAs). */
   sameAs?: string[];
+  /**
+   * Perfil ainda sem pessoa real (nome/registro pendentes). Enquanto `true`,
+   * não aparece em byline, schema `reviewedBy`, página /autores nem sitemap.
+   */
+  placeholder?: boolean;
   /** Afiliação institucional (Schema.org affiliation). */
   affiliation?: {
     type: 'Organization';
@@ -126,6 +131,7 @@ export const authors: Record<AuthorId, Author> = {
     id: 'revisor-juridico',
     type: 'Person',
     // Placeholder: nome real virá da Story 2.4 (advogado contratado).
+    placeholder: true,
     name: '[Nome do Advogado Revisor]',
     jobTitle: 'Revisor Jurídico Regulatório — OAB ___',
     role: 'revisor-juridico',
@@ -154,6 +160,7 @@ export const authors: Record<AuthorId, Author> = {
     id: 'revisor-medico',
     type: 'Person',
     // Placeholder: contratação opcional v1, mandatory v2 (Story 1.0/2.5).
+    placeholder: true,
     name: '[Nome do Médico Revisor]',
     jobTitle: 'Revisor Técnico Médico — CRM ___',
     role: 'revisor-medico',
@@ -200,4 +207,14 @@ export function isAuthorId(value: unknown): value is AuthorId {
 /** Lookup seguro de autor com fallback para BeneficioRH. */
 export function getAuthor(id: AuthorId): Author {
   return authors[id];
+}
+
+/**
+ * Retorna o autor só se ele puder ser publicado (sem perfil provisório).
+ * Use para byline e `reviewedBy`: um revisor sem nome real não é exibido.
+ */
+export function getPublishableAuthor(id: AuthorId | undefined): Author | undefined {
+  if (!id) return undefined;
+  const author = authors[id];
+  return author && !author.placeholder ? author : undefined;
 }

@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const authorPages: MetadataRoute.Sitemap = Object.values(authors)
     // /sobre-corretor é página vanity coberta pelo route principal (Story 2.1),
     // não duplica em /autores/. Mas inclui se for distinta.
-    .filter((a) => a.url.startsWith('/autores/'))
+    .filter((a) => a.url.startsWith('/autores/') && !a.placeholder)
     .map((a) => ({
       url: `${BASE_URL}${a.url}`,
       lastModified: now,

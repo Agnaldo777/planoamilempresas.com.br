@@ -13,7 +13,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getEstatisticasRede } from '@/lib/operadoras/amil/rede-credenciada-loader';
-import { AMIL_SITE_OFICIAL } from '@/content/disclaimers/amil-rede';
 
 export const revalidate = 2592000;
 
@@ -57,7 +56,6 @@ export default function HomePage() {
         url: SITE_URL,
         identifier: 'SUSEP 201054484',
         taxID: '14.764.085/0001-99',
-        sameAs: [AMIL_SITE_OFICIAL],
       },
     ],
   };

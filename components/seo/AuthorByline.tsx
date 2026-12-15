@@ -14,7 +14,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { authors, type AuthorId } from '@/data/authors';
+import { authors, getPublishableAuthor, type AuthorId } from '@/data/authors';
 
 interface AuthorBylineProps {
   authorId: AuthorId;
@@ -59,7 +59,7 @@ export function AuthorByline({
   compact = false,
 }: AuthorBylineProps): React.JSX.Element {
   const author = authors[authorId];
-  const reviewer = reviewedById ? authors[reviewedById] : undefined;
+  const reviewer = getPublishableAuthor(reviewedById);
 
   const showUpdated = updatedAt && updatedAt !== publishedAt;
 

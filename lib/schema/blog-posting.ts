@@ -15,7 +15,7 @@
  *   - articleSection bate com slug de categoria SSOT.
  */
 
-import { authors, type AuthorId } from '@/data/authors';
+import { authors, getPublishableAuthor, type AuthorId } from '@/data/authors';
 import {
   buildAuthorNode,
   type ArticleSchemaInput,
@@ -53,7 +53,7 @@ export function buildBlogPostingNode(
   input: BlogPostingInput,
 ): Record<string, unknown> {
   const author = authors[input.authorId];
-  const reviewer = input.reviewedById ? authors[input.reviewedById] : undefined;
+  const reviewer = getPublishableAuthor(input.reviewedById);
   const publisher = authors.beneficiorh;
 
   const node: Record<string, unknown> = {

@@ -71,7 +71,6 @@ export default async function SegmentoPage({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: ORGANIZATION_JSONLD_DEFAULTS.name,
-    sameAs: ORGANIZATION_JSONLD_DEFAULTS.sameAs,
   };
 
   return (
