@@ -49,14 +49,16 @@ jobs:
           NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID || 'placeholder' }}
           NEXT_PUBLIC_SANITY_DATASET: production
 
+      # `opennextjs-cloudflare deploy` (e não `wrangler deploy` direto) para
+      # popular o cache de páginas pré-renderizadas nos assets antes do deploy
+      # (open-next.config.ts → staticAssetsIncrementalCache). Sem isso, o Worker
+      # renderiza toda página a cada visita e estoura a CPU (erro 1102).
       - name: Deploy to Cloudflare Workers (production)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --env production
-          packageManager: npm
+        run: npx opennextjs-cloudflare deploy --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Deploy preview (PR)
         if: github.event_name == 'pull_request'

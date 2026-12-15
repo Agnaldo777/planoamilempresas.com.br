@@ -20,7 +20,8 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://planoamilempresas.com.br';
 
 export const metadata: Metadata = {
-  title: 'Plano de Saúde Amil Empresarial 2026 | Cotação PJ — BeneficioRH',
+  // absolute: evita o template do layout repetir "BeneficioRH" (title tinha 77 caracteres).
+  title: { absolute: 'Plano de Saúde Amil Empresarial 2026 | Cotação PJ BeneficioRH' },
   description:
     'Plano Amil Empresarial para CNPJ: linhas S380, S450, S750, One e Black, rede credenciada em todo o Brasil e cotação online. Corretora autorizada SUSEP 201054484.',
   alternates: { canonical: '/' },

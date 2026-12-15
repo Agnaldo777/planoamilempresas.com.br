@@ -42,7 +42,7 @@ import {
   MIN_PRESTADORES_SUB_REDE,
 } from '@/lib/operadoras/amil/sub-redes-helpers'
 import { getCurrentYear } from '@/lib/seo/title'
-import { ORGANIZATION_NAME } from '@/lib/schema/organization'
+import { AMIL_ANS_REGISTRO, AMIL_RAZAO_SOCIAL } from '@/content/disclaimers/amil-rede'
 
 // ISR 30 dias (alinhado com /rede/[uf]/page.tsx — pipeline mensal Story 7.10)
 export const revalidate = 2592000
@@ -121,13 +121,13 @@ function buildFaqsParaSubRede(sub: SubRedeAmil): FAQItem[] {
         id: 'dor-2',
         question: 'Por que a Rede D\'Or é considerada premium hospitalar?',
         answer:
-          'A Rede D\'Or São Luiz é o maior grupo hospitalar privado do Brasil — adquirido pela UnitedHealth (controladora da Amil) em 2024. Reúne hospitais com infraestrutura Tier 1, centros oncológicos certificados e maternidades de alta complexidade. Para o decisor PJ, a inclusão da rede D\'Or é o principal moat dos produtos Amil Black e Amil One.',
+          'A Rede D\'Or São Luiz é um grupo hospitalar privado independente da Amil, com hospitais de alta complexidade no Rio de Janeiro, em São Paulo e em outros estados. Nos planos Amil, o acesso a esses hospitais depende do produto contratado e costuma estar nas linhas superiores, como Amil Black e Amil One.',
       },
       {
         id: 'dor-3',
         question: 'Como contratar plano Amil com acesso à Rede D\'Or?',
         answer:
-          'O acesso à rede D\'Or é restrito aos planos Amil Black (S6500), Amil One e Platinum Mais. Contrate via corretor autorizado SUSEP — solicite cotação personalizada informando perfil etário, número de vidas e UF de cobertura. Mensalidade média a partir de R$ 1.800/vida adulta nos planos com acesso D\'Or.',
+          'O acesso à rede D\'Or é restrito aos planos Amil Black (S6500), Amil One e Platinum Mais. Contrate via corretor autorizado SUSEP — solicite cotação personalizada informando perfil etário, número de vidas e UF de cobertura. Os valores variam por plano, faixa etária e região: consulte a tabela de preços.',
       },
       {
         id: 'dor-4',
@@ -275,16 +275,18 @@ export default async function SubRedePage({
     '@id': `${BASE_URL}/rede-credenciada/${sub.slug}#plan`,
     name: `Amil ${sub.nome}`,
     description: sub.tagline,
+    // A operadora do plano é a Amil (a corretora não é "provider").
     provider: {
       '@type': 'Organization',
-      name: ORGANIZATION_NAME,
-      url: BASE_URL,
+      name: AMIL_RAZAO_SOCIAL,
+      identifier: `ANS ${AMIL_ANS_REGISTRO}`,
     },
     healthPlanNetworkTier: sub.posicionamento,
     network: {
       '@type': 'ItemList',
       numberOfItems: stats.totalPrestadores,
-      itemListElement: top20.map((p, i) => ({
+      // Mesma lista que a página mostra: flagships quando existem, senão top 20.
+      itemListElement: (flagships.length > 0 ? flagships : top20).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
@@ -295,7 +297,6 @@ export default async function SubRedePage({
             addressLocality: p.municipio,
             addressRegion: p.uf,
             addressCountry: 'BR',
-            ...(p.bairro ? { streetAddress: p.bairro } : {}),
           },
         },
       })),

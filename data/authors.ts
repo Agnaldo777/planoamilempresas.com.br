@@ -81,9 +81,9 @@ export const authors: Record<AuthorId, Author> = {
     bioShort:
       'Corretor de seguros autorizado SUSEP 201054484, especializado em planos de saúde empresariais Amil. Editor responsável do portal BeneficioRH.',
     bioLong:
-      'Agnaldo Silva é corretor de seguros autorizado pela SUSEP sob o registro 201054484, com atuação focada em planos de saúde empresariais. Sócio da BeneficioRH (CNPJ 14.764.085/0001-99), atende empresas de pequeno e médio porte na contratação, gestão e renovação de planos coletivos Amil. Atua como editor responsável do portal, garantindo que cada conteúdo publicado passe por revisão técnica (corretor) e jurídica (advogado parceiro) antes de ir ao ar — pipeline alinhado às diretrizes E-E-A-T do Google para conteúdo YMYL.',
-    image: '/authors/agnaldo-silva.jpg',
-    url: '/sobre-corretor',
+      'Agnaldo Silva é corretor de seguros autorizado pela SUSEP sob o registro 201054484, com atuação focada em planos de saúde empresariais. Sócio da BeneficioRH (CNPJ 14.764.085/0001-99), atende empresas de pequeno e médio porte na contratação, gestão e renovação de planos coletivos Amil. Atua como editor responsável do portal e revisa tecnicamente o conteúdo publicado.',
+    // image: incluir quando a foto real estiver em public/authors/.
+    url: '/sobre-nos',
     knowsAbout: [
       'plano de saúde empresarial',
       'Amil',
@@ -100,7 +100,7 @@ export const authors: Record<AuthorId, Author> = {
     affiliation: {
       type: 'Organization',
       name: 'BeneficioRH',
-      url: 'https://beneficiorh.com.br',
+      url: 'https://planoamilempresas.com.br',
     },
   },
   beneficiorh: {
@@ -113,8 +113,8 @@ export const authors: Record<AuthorId, Author> = {
     bioShort:
       'Corretora autorizada SUSEP 201054484, especialista em planos de saúde empresariais Amil. Editor institucional do portal.',
     bioLong:
-      'BeneficioRH é corretora de seguros e benefícios autorizada pela SUSEP, registrada sob CNPJ 14.764.085/0001-99 e habilitada na ANS para corretagem de planos de saúde. Atende empresas em todo o território nacional na contratação de planos Amil empresariais, com foco em pequenas e médias empresas. O conteúdo institucional do portal é publicado pela BeneficioRH como entidade editora, com revisão jurídica obrigatória em temas regulatórios e de saúde.',
-    image: '/logo.png',
+      'BeneficioRH é corretora de seguros e benefícios autorizada pela SUSEP, registrada sob CNPJ 14.764.085/0001-99 e habilitada na ANS para corretagem de planos de saúde. Atende empresas em todo o território nacional na contratação de planos Amil empresariais, com foco em pequenas e médias empresas. O conteúdo institucional do portal é publicado pela BeneficioRH como entidade editora.',
+    // image: incluir quando o logo real estiver em /public.
     url: '/sobre-nos',
     knowsAbout: [
       'plano de saúde empresarial',
@@ -123,9 +123,7 @@ export const authors: Record<AuthorId, Author> = {
       'corretagem de seguros',
       'benefícios corporativos',
     ],
-    sameAs: [
-      'https://www.linkedin.com/company/beneficiorh',
-    ],
+    // sameAs: incluir só perfis que existam (o LinkedIn da empresa deu 404 em 15/12/2026).
   },
   'revisor-juridico': {
     id: 'revisor-juridico',

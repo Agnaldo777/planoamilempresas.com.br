@@ -37,7 +37,8 @@ interface OrganizationSchema {
   name: string;
   legalName: string;
   url: string;
-  logo: string;
+  /** Só incluir quando existir o arquivo real do logo da corretora em /public. */
+  logo?: string;
   taxID: string;
   identifier: Array<{
     '@type': 'PropertyValue';
@@ -79,7 +80,6 @@ export function buildOrganization(): OrganizationSchema {
     name: ORGANIZATION_NAME,
     legalName: ORGANIZATION_LEGAL_NAME,
     url: BASE_URL,
-    logo: `${BASE_URL}/logo-beneficiorh.svg`,
     taxID: ORGANIZATION_CNPJ,
     identifier: [
       {
