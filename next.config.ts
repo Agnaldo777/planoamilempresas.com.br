@@ -26,10 +26,18 @@ const nextConfig: NextConfig = {
   },
   // www → domínio principal (antes os dois respondiam 200, duplicando o site).
   redirects: async () => [
+    // Home separada: com o caminho vazio, '/:path*' gerava o destino literal
+    // 'https://planoamilempresas.com.br/:path*' (404) no OpenNext.
     {
-      source: '/:path*',
+      source: '/',
       has: [{ type: 'host', value: 'www.planoamilempresas.com.br' }],
-      destination: 'https://planoamilempresas.com.br/:path*',
+      destination: 'https://planoamilempresas.com.br/',
+      permanent: true,
+    },
+    {
+      source: '/:path+',
+      has: [{ type: 'host', value: 'www.planoamilempresas.com.br' }],
+      destination: 'https://planoamilempresas.com.br/:path+',
       permanent: true,
     },
   ],
